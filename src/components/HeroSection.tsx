@@ -106,7 +106,7 @@ export function HeroSection({
           >
             <PromartOrangeSliceIcon className="w-5 h-5" accentColor="#FFFFFF" />
             <span className="font-display font-bold tracking-tight text-sm sm:text-base">
-              PROMART · Naranjito
+              Promart Caja y Servicios 2026
             </span>
           </div>
 
