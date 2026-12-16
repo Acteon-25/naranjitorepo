@@ -161,7 +161,7 @@ export function MessageForm({
             Participa en el Muro de Mensajes
           </h2>
           <p className="text-sm sm:text-base text-neutral-600 mt-2">
-            Comparte un saludo, agradecimiento o mensaje motivador al instante.
+            Comparte con nosotros lo que fue para ti este tiempo trabajando, agradecimiento a un líder en especial, compañero de trabajo, una anécdota o curiosidad! <span></span>
           </p>
         </div>
 

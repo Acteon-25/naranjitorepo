@@ -35,32 +35,32 @@ interface TeamSlide {
 const TEAM_SLIDES: TeamSlide[] = [
   {
     src: "/fotos/team-maniana.jpeg",
-    label: "Turno Mañana · Equipo Promart",
+    label: "Team Mañana · Equipo Promart",
     objectPosition: "object-[center_22%]",
   },
   {
     src: "/fotos/team-maniana2.jpeg",
-    label: "Turno Mañana · Equipo Promart",
+    label: "Team Mañana · Equipo Promart",
     objectPosition: "object-[center_35%]",
   },
   {
     src: "/fotos/team-tarde2.jpeg",
-    label: "Turno Tarde · Equipo Promart",
+    label: "Team Tarde · Equipo Promart",
     objectPosition: "object-center",
   },
   {
     src: "/fotos/team-tarde3.jpeg",
-    label: "Turno Tarde · Equipo Promart",
+    label: "Team Tarde · Equipo Promart",
     objectPosition: "object-center",
   },
   {
     src: "/fotos/team-maniana3.jpeg",
-    label: "Turno Mañana · Equipo Promart",
+    label: "Team Mañana · Equipo Promart",
     objectPosition: "object-center",
   },
   {
     src: "/fotos/sac.jpeg",
-    label: "Equipo Promart",
+    label: "Gestoras Sac · Equipo Promart",
     objectPosition: "object-center",
   },
 ];
@@ -253,7 +253,7 @@ export function HeroSection({
                 </div>
                 <div className="mt-3 rounded-2xl bg-white px-4 py-3 shadow-sm border border-neutral-100 w-full">
                   <p className="font-display font-bold text-sm text-[#222222]">
-                    ¡Hola, soy Naranjito!
+                    ¡Fotos de mis corazones!
                   </p>
                   <p className="text-xs text-neutral-600 mt-1 leading-relaxed">
                     {config.description}

@@ -121,7 +121,7 @@ export function MessageWall({
               <span>Muro Interactivo en Vivo</span>
             </div>
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-[#222222]">
-              Mensajes de la Comunidad Naranjito
+              Mensajes del Equipo Cajas y Servicios 🧡
             </h2>
           </div>
 
@@ -137,20 +137,18 @@ export function MessageWall({
                   key={tab.id}
                   type="button"
                   onClick={() => setFilter(tab.id)}
-                  className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
-                    active
+                  className={`inline-flex items-center gap-2 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-semibold transition-all cursor-pointer ${active
                       ? "text-white shadow-sm"
                       : "text-neutral-600 hover:bg-[#F4F5F7]"
-                  }`}
+                    }`}
                   style={active ? { backgroundColor: accentColor } : undefined}
                 >
                   <span>{tab.label}</span>
                   <span
-                    className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${
-                      active
+                    className={`rounded-full px-2 py-0.5 text-[11px] font-bold ${active
                         ? "bg-white/25 text-white"
                         : "bg-[#F4F5F7] text-neutral-600"
-                    }`}
+                      }`}
                   >
                     {tab.count}
                   </span>
@@ -247,11 +245,10 @@ export function MessageWall({
                       type="button"
                       onClick={() => onToggleLike(msg.id)}
                       aria-pressed={hasLiked}
-                      className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold border transition-all cursor-pointer active:scale-95 ${
-                        hasLiked
+                      className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-bold border transition-all cursor-pointer active:scale-95 ${hasLiked
                           ? "text-white border-transparent shadow-sm"
                           : "bg-[#F4F5F7] text-[#222222] border-neutral-200 hover:bg-orange-50"
-                      }`}
+                        }`}
                       style={
                         hasLiked ? { backgroundColor: accentColor } : undefined
                       }
@@ -260,11 +257,10 @@ export function MessageWall({
                       <HandHeart className="w-3.5 h-3.5" />
                       <span>{hasLiked ? "¡Aplaudido!" : "Aplaudir"}</span>
                       <span
-                        className={`ml-0.5 rounded-full px-1.5 py-0.5 text-[11px] ${
-                          hasLiked
+                        className={`ml-0.5 rounded-full px-1.5 py-0.5 text-[11px] ${hasLiked
                             ? "bg-white/25 text-white"
                             : "bg-white text-[#222222]"
-                        }`}
+                          }`}
                       >
                         {msg.likes}
                       </span>
