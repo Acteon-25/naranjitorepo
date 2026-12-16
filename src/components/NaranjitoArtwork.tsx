@@ -312,7 +312,7 @@ export function NaranjitoSectionBackground({
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+      className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-white"
     >
       <div className="relative h-full w-full opacity-45 sm:opacity-55">
         <Image
@@ -320,7 +320,7 @@ export function NaranjitoSectionBackground({
           alt=""
           fill
           sizes="100vw"
-          className="object-cover object-[center_25%]"
+          className="object-contain object-center"
           priority={priority}
         />
       </div>
