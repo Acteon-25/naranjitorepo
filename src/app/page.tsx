@@ -17,6 +17,7 @@ import {
   clearWallMessages,
   createWallMessage,
   deleteWallMessage,
+  fetchRemoteSnapshot,
   loadInitialData,
   mapRowToMessage,
   readLikedIds,
@@ -193,7 +194,33 @@ export default function NaranjitoEventPage() {
       )
       .subscribe();
 
+    const syncFromRemote = async () => {
+      const snapshot = await fetchRemoteSnapshot();
+      if (snapshot.config) {
+        setConfig(snapshot.config);
+      }
+      if (snapshot.messages) {
+        setMessages(snapshot.messages);
+      }
+    };
+
+    const pollInterval = setInterval(() => {
+      if (document.visibilityState === "visible") {
+        void syncFromRemote();
+      }
+    }, 6000);
+
+    const handleVisibility = () => {
+      if (document.visibilityState === "visible") {
+        void syncFromRemote();
+      }
+    };
+
+    document.addEventListener("visibilitychange", handleVisibility);
+
     return () => {
+      clearInterval(pollInterval);
+      document.removeEventListener("visibilitychange", handleVisibility);
       void client.removeChannel(channel);
     };
   }, [backendMode]);
@@ -263,13 +290,24 @@ export default function NaranjitoEventPage() {
 
   const handleSaveConfig = async (nextConfig: EventConfig) => {
     setConfig(nextConfig);
-    const ok = await saveEventConfig(nextConfig, backendMode);
-    if (ok) {
-      pushToast("Configuración del evento guardada correctamente.", "success");
+    const { ok, syncedToSupabase } = await saveEventConfig(
+      nextConfig,
+      backendMode,
+    );
+    if (syncedToSupabase) {
+      pushToast(
+        "Configuración guardada en Supabase para todos los visitantes.",
+        "success",
+      );
+    } else if (ok) {
+      pushToast(
+        "Guardado solo en este navegador (Modo Local). Configura Supabase en Cloudflare para sincronizar con todos.",
+        "info",
+      );
     } else {
       pushToast(
-        "Guardado localmente; no se pudo sincronizar con Supabase.",
-        "info",
+        "No se pudo guardar en Supabase; guardado solo localmente.",
+        "error",
       );
     }
   };

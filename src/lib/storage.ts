@@ -31,6 +31,7 @@ interface SupabaseConfigRow {
   require_pin: boolean;
   admin_pin: string;
   details: EventDetailCard[];
+  updated_at?: string;
 }
 
 interface SupabaseMessageRow {
@@ -98,6 +99,7 @@ function mapConfigToRow(config: EventConfig): SupabaseConfigRow {
     require_pin: config.requirePin,
     admin_pin: config.adminPin,
     details: config.details,
+    updated_at: new Date().toISOString(),
   };
 }
 
@@ -263,19 +265,60 @@ export async function loadInitialData(): Promise<{
 export async function saveEventConfig(
   config: EventConfig,
   mode: StorageBackendMode,
-): Promise<boolean> {
+): Promise<{ ok: boolean; syncedToSupabase: boolean }> {
   writeLocalConfig(config);
 
   const client = getSupabaseClient();
   if (!client || mode !== "supabase") {
-    return true;
+    return { ok: true, syncedToSupabase: false };
   }
 
   const { error } = await client
     .from("event_config")
     .upsert(mapConfigToRow(config), { onConflict: "id" });
 
-  return !error;
+  return { ok: !error, syncedToSupabase: !error };
+}
+
+export async function fetchRemoteSnapshot(): Promise<{
+  config: EventConfig | null;
+  messages: WallMessage[] | null;
+}> {
+  const client = getSupabaseClient();
+  if (!client || !isSupabaseConfigured) {
+    return { config: null, messages: null };
+  }
+
+  try {
+    const [configResult, messagesResult] = await Promise.all([
+      client
+        .from("event_config")
+        .select("*")
+        .eq("id", "default")
+        .maybeSingle<SupabaseConfigRow>(),
+      client
+        .from("wall_messages")
+        .select("*")
+        .order("created_at", { ascending: false })
+        .returns<SupabaseMessageRow[]>(),
+    ]);
+
+    const config =
+      !configResult.error && configResult.data
+        ? mapRowToConfig(configResult.data)
+        : null;
+    const messages =
+      !messagesResult.error && Array.isArray(messagesResult.data)
+        ? messagesResult.data.map(mapRowToMessage)
+        : null;
+
+    if (config) writeLocalConfig(config);
+    if (messages) writeLocalMessages(messages);
+
+    return { config, messages };
+  } catch {
+    return { config: null, messages: null };
+  }
 }
 
 export async function createWallMessage(
