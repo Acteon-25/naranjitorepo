@@ -10,7 +10,10 @@ import {
   MessageCircle,
   Filter,
 } from "lucide-react";
-import { AnonymousNaranjitoAvatar } from "@/components/NaranjitoArtwork";
+import {
+  AnonymousNaranjitoAvatar,
+  NaranjitoSectionBackground,
+} from "@/components/NaranjitoArtwork";
 import { MESSAGE_TAGS } from "@/lib/defaults";
 import type { MessageTag, WallFilter, WallMessage } from "@/types/naranjito";
 
@@ -97,12 +100,13 @@ export function MessageWall({
   return (
     <section
       id="muro"
-      className="py-12 sm:py-16 bg-[#F4F5F7] border-t border-neutral-200/70"
+      className="relative overflow-hidden py-12 sm:py-16 bg-[#F4F5F7] border-t border-neutral-200/70"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+      <NaranjitoSectionBackground />
+      <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Cabecera del Muro + Filtros */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-8">
-          <div>
+          <div className="rounded-2xl bg-white/80 backdrop-blur-xs px-5 py-3.5 border border-white/80 shadow-xs">
             <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider mb-1.5" style={{ color: accentColor }}>
               <span className="relative flex h-2.5 w-2.5">
                 <span

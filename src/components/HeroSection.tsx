@@ -1,6 +1,7 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
+import Image from "next/image";
 import {
   Calendar,
   Clock,
@@ -13,7 +14,7 @@ import {
 } from "lucide-react";
 import {
   FloatingNaranjitoDecorations,
-  NaranjitoMascot,
+  NaranjitoSectionBackground,
   PromartOrangeSliceIcon,
 } from "@/components/NaranjitoArtwork";
 import type { EventConfig, StorageBackendMode } from "@/types/naranjito";
@@ -25,6 +26,45 @@ interface HeroSectionProps {
   onOpenAdmin: () => void;
 }
 
+interface TeamSlide {
+  src: string;
+  label: string;
+  objectPosition: string;
+}
+
+const TEAM_SLIDES: TeamSlide[] = [
+  {
+    src: "/fotos/team-maniana.jpeg",
+    label: "Turno Mañana · Equipo Promart",
+    objectPosition: "object-[center_22%]",
+  },
+  {
+    src: "/fotos/team-maniana2.jpeg",
+    label: "Turno Mañana · Equipo Promart",
+    objectPosition: "object-[center_35%]",
+  },
+  {
+    src: "/fotos/team-tarde2.jpeg",
+    label: "Turno Tarde · Equipo Promart",
+    objectPosition: "object-center",
+  },
+  {
+    src: "/fotos/team-tarde3.jpeg",
+    label: "Turno Tarde · Equipo Promart",
+    objectPosition: "object-center",
+  },
+  {
+    src: "/fotos/team-maniana3.jpeg",
+    label: "Turno Mañana · Equipo Promart",
+    objectPosition: "object-center",
+  },
+  {
+    src: "/fotos/sac.jpeg",
+    label: "Equipo Promart",
+    objectPosition: "object-center",
+  },
+];
+
 export function HeroSection({
   config,
   backendMode,
@@ -32,6 +72,14 @@ export function HeroSection({
   onOpenAdmin,
 }: HeroSectionProps) {
   const accent = config.accentColor || "#FF6B00";
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % TEAM_SLIDES.length);
+    }, 3500);
+    return () => clearInterval(timer);
+  }, []);
 
   const scrollToSection = (id: string) => {
     const el = document.getElementById(id);
@@ -42,6 +90,9 @@ export function HeroSection({
 
   return (
     <header className="relative overflow-hidden bg-white border-b border-neutral-100">
+      {/* Fondo Naranjito con la opacidad por defecto */}
+      <NaranjitoSectionBackground priority />
+
       {config.showDecorations && (
         <FloatingNaranjitoDecorations accentColor={accent} />
       )}
@@ -59,32 +110,7 @@ export function HeroSection({
             </span>
           </div>
 
-          <span
-            className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold border ${
-              backendMode === "supabase"
-                ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-                : "bg-[#F4F5F7] text-neutral-600 border-neutral-200"
-            }`}
-            title={
-              backendMode === "supabase"
-                ? "Conectado en vivo con Supabase"
-                : backendMode === "local-fallback"
-                  ? "Supabase pendiente de tablas: usando respaldo local"
-                  : "Guardando en localStorage (listo para conectar Supabase)"
-            }
-          >
-            {backendMode === "supabase" ? (
-              <>
-                <Database className="w-3.5 h-3.5" />
-                En vivo · Supabase
-              </>
-            ) : (
-              <>
-                <HardDrive className="w-3.5 h-3.5" />
-                Modo Local
-              </>
-            )}
-          </span>
+
         </div>
 
         <button
@@ -100,7 +126,7 @@ export function HeroSection({
       {/* Contenido principal del Hero */}
       <div className="relative z-10 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-10 sm:py-14 lg:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-7 space-y-6">
+          <div className="lg:col-span-7 space-y-6 rounded-3xl bg-white/75 backdrop-blur-xs p-5 sm:p-7 border border-white/80 shadow-sm">
             <div
               className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs sm:text-sm font-semibold"
               style={{
@@ -183,13 +209,49 @@ export function HeroSection({
                 aria-hidden="true"
               />
               <div className="relative flex flex-col items-center text-center">
-                <div className="animate-float-slow">
-                  <NaranjitoMascot
-                    className="w-48 h-48 sm:w-56 sm:h-56 drop-shadow-md"
-                    accentColor={accent}
-                  />
+                {/* Carrusel automático en bucle de los 4 turnos */}
+                <div className="relative w-full aspect-square max-w-[270px] rounded-2xl overflow-hidden shadow-md border border-white bg-white">
+                  {TEAM_SLIDES.map((slide, idx) => (
+                    <div
+                      key={slide.src}
+                      className={`absolute inset-0 transition-opacity duration-700 ${idx === activeSlide
+                        ? "opacity-100"
+                        : "opacity-0 pointer-events-none"
+                        }`}
+                    >
+                      <Image
+                        src={slide.src}
+                        alt={slide.label}
+                        fill
+                        sizes="280px"
+                        className={`object-cover ${slide.objectPosition}`}
+                        priority={idx === 0}
+                      />
+                    </div>
+                  ))}
+
+                  {/* Etiqueta del turno actual */}
+                  <div className="absolute top-2.5 left-2.5 z-10 rounded-full bg-white/90 backdrop-blur-xs px-3 py-1 text-[11px] font-bold text-[#222222] shadow-xs">
+                    {TEAM_SLIDES[activeSlide].label}
+                  </div>
+
+                  {/* Indicadores de bucle */}
+                  <div className="absolute bottom-2.5 inset-x-0 z-10 flex items-center justify-center gap-1.5">
+                    {TEAM_SLIDES.map((slide, idx) => (
+                      <button
+                        key={slide.src}
+                        type="button"
+                        onClick={() => setActiveSlide(idx)}
+                        aria-label={`Ver ${slide.label}`}
+                        className={`h-2 rounded-full transition-all cursor-pointer ${idx === activeSlide
+                          ? "w-5 bg-white shadow-xs"
+                          : "w-2 bg-white/60 hover:bg-white/90"
+                          }`}
+                      />
+                    ))}
+                  </div>
                 </div>
-                <div className="mt-2 rounded-2xl bg-white px-4 py-3 shadow-sm border border-neutral-100 w-full">
+                <div className="mt-3 rounded-2xl bg-white px-4 py-3 shadow-sm border border-neutral-100 w-full">
                   <p className="font-display font-bold text-sm text-[#222222]">
                     ¡Hola, soy Naranjito!
                   </p>

@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 
 interface MascotProps {
   className?: string;
@@ -299,6 +300,30 @@ export function FloatingNaranjitoDecorations({
         />
         <circle cx="50" cy="50" r="12" fill={accentColor} />
       </svg>
+    </div>
+  );
+}
+
+export function NaranjitoSectionBackground({
+  priority = false,
+}: {
+  priority?: boolean;
+}) {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 z-0 overflow-hidden"
+    >
+      <div className="relative h-full w-full opacity-45 sm:opacity-55">
+        <Image
+          src="/fotos/fondoNaranjito.jpeg"
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover object-[center_25%]"
+          priority={priority}
+        />
+      </div>
     </div>
   );
 }

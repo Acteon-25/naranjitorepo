@@ -298,9 +298,8 @@ export default function NaranjitoEventPage() {
 
   return (
     <div
-      className={`min-h-screen flex flex-col bg-white transition-opacity duration-200 ${
-        isHydrated ? "opacity-100" : "opacity-95"
-      }`}
+      className={`min-h-screen flex flex-col bg-white transition-opacity duration-200 ${isHydrated ? "opacity-100" : "opacity-95"
+        }`}
     >
       <HeroSection
         config={config}
@@ -310,7 +309,7 @@ export default function NaranjitoEventPage() {
       />
 
       <main className="flex-1">
-        <EventDetailsSection config={config} />
+
 
         <MessageForm
           accentColor={config.accentColor}
