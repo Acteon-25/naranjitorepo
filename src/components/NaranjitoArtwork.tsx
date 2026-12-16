@@ -312,7 +312,7 @@ export function NaranjitoSectionBackground({
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-0 overflow-hidden bg-white"
+      className="pointer-events-none hidden md:block absolute inset-0 z-0 overflow-hidden bg-white"
     >
       <div className="relative h-full w-full opacity-45 sm:opacity-55">
         <Image
